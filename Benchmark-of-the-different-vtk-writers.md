@@ -23,9 +23,9 @@ auto fct = makeAnalyticGridViewFunction([](auto const& x) {
 ### 3. Write the grid and data to file
 
 ```c++
-Vtk[FORMAT]Writer<decltype(gridView)> vtkWriter(gridView);
+Vtk[FORMAT]Writer<decltype(gridView)> vtkWriter(gridView, [FORMAT_TYPE], [DATA_TYPE]);
 vtkWriter.addPointData(fct, "fct");
-vtkWriter.write("filename.vtu", [FORMAT_TYPE], [DATA_TYPE]);
+vtkWriter.write("filename.vtu");
 ```
 
 where `FORMAT` one of 
